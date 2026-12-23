@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="rw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agatebo</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../nunito.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1f1711">
+<meta property="og:title" content="Agatebo"><meta property="og:description" content="Bika videwo igihe ufite interineti. Uzirebe igihe ushakiye. Ni ubuntu kuri Android na Windows."><meta property="og:type" content="website"><meta property="og:url" content="https://agatebo.github.io/rw/"><meta property="og:image" content="https://agatebo.github.io/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Bika videwo igihe ufite interineti. Uzirebe igihe ushakiye. Ni ubuntu kuri Android na Windows.">
+<style>
+@font-face{font-family:Nunito;src:url(../nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:dark;--night:#1f1711;--soil:#2e2219;--straw:#d9a441;--pale:#f7ead0;--mute:#c3ae8e;--clay:#b5452b;--r:clamp(22px,3vw,42px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--pale);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}svg{display:block}
+h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,92px)}
+.side{padding-inline:max(16px,3vw)}
+:focus-visible{outline:3px solid var(--straw);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:6px 7px 6px 22px;border-radius:99px;background:var(--pale);color:var(--night);font-weight:800;text-decoration:none;border:0;font-family:inherit;font-size:16px;cursor:pointer}
+.pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--night);color:var(--pale);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pill:hover i{transform:translateY(3px)}.pill svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* first screen */
+.hero{height:100svh;min-height:600px;padding:10px}
+.frame{position:relative;height:100%;border-radius:var(--r);overflow:hidden;background:#e9a24b;isolation:isolate}
+.frame>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.word{font-size:clamp(76px,24.4vw,400px);font-weight:900;letter-spacing:-.06em;line-height:.8;padding:clamp(20px,2.6vw,40px) 2vw 0;color:var(--pale)}
+.hero .low{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:end;gap:20px;padding:clamp(18px,2.2vw,34px)}
+.low>p{font-size:clamp(25px,2.9vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.low div{max-width:290px;font-size:16px;line-height:1.35}
+.low .pill{margin-top:14px}
+.card{animation:drop 7s cubic-bezier(.5,0,.6,1) infinite both}
+.card:nth-of-type(2){animation-delay:-2.3s}.card:nth-of-type(3){animation-delay:-4.6s}
+@keyframes drop{0%{transform:translateY(-560px) rotate(-14deg)}55%{transform:translateY(-60px) rotate(7deg)}78%,100%{transform:translateY(330px) rotate(0)}}
+
+/* menu */
+.menu{position:fixed;z-index:9;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;box-shadow:0 8px 30px #0007}
+dialog{width:calc(100vw - 20px);height:calc(100dvh - 20px);max-width:none;max-height:none;margin:10px;border:0;border-radius:var(--r);background:var(--straw);color:var(--night);padding:clamp(22px,3vw,44px)}
+dialog::backdrop{background:var(--night)}
+dialog nav{display:grid;gap:.06em;font-size:min(8.5vh,10.4vw,92px);font-weight:900;letter-spacing:-.045em;line-height:1.04}
+dialog nav a{text-decoration:none;width:fit-content}dialog nav a:hover{translate:14px 0}dialog nav a{transition:translate .3s}
+dialog svg.bk{position:absolute;right:3vw;bottom:0;height:86%;width:46%}
+.langs{display:flex;flex-wrap:wrap;gap:8px}.langs a{padding:10px 16px;border:2px solid;border-radius:99px;font-weight:800;text-decoration:none;min-height:44px}.langs a[aria-current]{background:var(--night);border-color:var(--night);color:var(--pale)}footer .langs a[aria-current]{background:var(--pale);border-color:var(--pale);color:var(--night)}dialog .langs{margin-top:26px;position:relative}
+.menu{transition:translate .3s,visibility .3s}.menu.away{translate:-50% 90px;visibility:hidden}
+dialog form{position:absolute;left:50%;bottom:22px;translate:-50% 0}
+
+/* words that light up */
+.say{padding-block:clamp(110px,19vw,270px)}
+.say p{font-size:clamp(33px,6vw,88px);font-weight:800;line-height:1.08;letter-spacing:-.035em;max-width:16em}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.say span{animation:lit linear both;animation-timeline:view();animation-range:entry 90% cover 46%}
+@keyframes lit{from{color:#806c52}to{color:var(--pale)}}
+.pile section>div{animation:back linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}
+.end b{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes rise{from{transform:translateY(38%)}}
+}}
+
+/* three full panels, each sliding over the last */
+.pile section{position:sticky;top:0;height:100svh;min-height:620px;padding:10px}
+.pile section>div{height:100%;border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;position:relative;box-shadow:0 -14px 40px #0004}
+.txt{padding:clamp(22px,3vw,46px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-bottom:96px}
+.txt p{font-size:clamp(18px,1.6vw,23px);line-height:1.35;max-width:25em}
+.a{background:var(--straw);color:var(--night)}.b{background:var(--pale);color:var(--night)}.c{background:var(--clay);color:#fff3e2}
+.pic{display:grid;place-items:center;position:relative;overflow:hidden}
+.phone{width:min(330px,66vw,43svh);aspect-ratio:9/18.6;background:#120d09;border-radius:clamp(30px,4.6svh,46px);padding:9px;box-shadow:0 40px 60px -18px #0008,inset 0 0 0 2px #5a4736;rotate:-5deg}
+.scr{height:100%;border-radius:clamp(22px,3.8svh,38px);background:#fbf7ef;color:#2b2118;padding:9% 7%;font-size:clamp(11px,1.65svh,15px);line-height:1.25;overflow:hidden;display:flex;flex-direction:column;gap:3.4%}
+.scr h3{font-size:1.75em;letter-spacing:-.02em}
+.row{display:flex;gap:10px;align-items:center;font-weight:800}.row small{display:block;font-size:.86em;font-weight:600;color:#75664f}
+.th{flex:none;width:40%;aspect-ratio:16/9;border-radius:9px;overflow:hidden}.th svg{width:100%;height:100%}
+.tabs{margin-top:auto;display:flex;justify-content:space-around;align-items:center;color:#75664f;font-weight:800}.tabs b{background:var(--straw);color:var(--night);border-radius:99px;padding:5px 14px}
+.lap{width:min(94%,680px);rotate:3deg}
+.lid{background:#120d09;border-radius:16px 16px 4px 4px;padding:9px;aspect-ratio:16/10;box-shadow:inset 0 0 0 2px #5a4736}
+.lid>div{height:100%;border-radius:8px;background:#fbf7ef;color:#2b2118;display:grid;grid-template-columns:23% 1fr;overflow:hidden;font-size:clamp(9px,1vw,14px)}
+.lid aside{background:#eadfcb;padding:12% 10%;display:grid;align-content:start;gap:9px;font-weight:800}.lid aside b{background:var(--straw);border-radius:8px;padding:4px 8px;margin-inline:-6px}
+.lid main{padding:4.5%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start;font-weight:800;line-height:1.2}.lid .th{width:100%;margin-bottom:5px}
+.base{height:16px;margin-inline:-5%;background:linear-gradient(#8a7762,#4b3b2d);border-radius:3px 3px 18px 18px;box-shadow:0 34px 40px -14px #0006}
+.near{width:100%;height:100%}
+
+/* reasons */
+.why{padding-block:clamp(110px,15vw,220px) clamp(60px,8vw,110px)}
+.why dl{margin-top:clamp(40px,6vw,90px)}
+.why dl>div{display:grid;grid-template-columns:1.1fr 1fr;gap:12px 40px;padding-block:clamp(22px,2.6vw,38px);border-top:1px solid #5b4836}
+.why dt{font-size:clamp(26px,3.3vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.06}.why dd{color:var(--mute);font-size:clamp(17px,1.5vw,21px);max-width:33em}
+
+/* get it */
+.get{padding:10px}
+.get>div{background:var(--straw);color:var(--night);border-radius:var(--r);padding:clamp(22px,3vw,46px);display:grid;gap:clamp(34px,5vw,70px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two article{background:var(--night);color:var(--pale);border-radius:calc(var(--r)*.75);padding:clamp(20px,2.4vw,36px);display:grid;gap:16px;align-content:space-between;min-height:320px}
+.two h3{font-size:clamp(36px,4.6vw,68px)}.two p{color:var(--mute)}.two p b{color:var(--pale)}
+.two .pill{justify-self:start}.two a:not(.pill){text-underline-offset:4px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+ol li{border-top:3px solid var(--night);padding-top:14px}ol b{display:block;font-size:clamp(21px,1.9vw,28px);font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.get code{font:700 14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+footer{padding-top:clamp(80px,10vw,150px);overflow:hidden}
+footer .side{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:end;padding-bottom:40px}
+footer .side p:first-child{font-size:clamp(25px,2.9vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+footer .side p+p{color:var(--mute)}
+.end{overflow:hidden;border-top:1px solid #5b4836;height:clamp(118px,25vw,420px)}
+.end b{display:block;text-align:center;font-size:26vw;font-weight:900;letter-spacing:-.065em;line-height:.9;background:linear-gradient(var(--straw) 25%,var(--clay) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@media(max-width:800px){
+.pile section>div{grid-template-columns:1fr;grid-template-rows:auto 1fr}.txt{padding-bottom:0;gap:14px}.pic{align-items:start;padding-top:26px}.phone{width:min(270px,62vw)}.lap{margin-top:30px}
+.two,ol,.why dl>div,footer .side{grid-template-columns:1fr}.hero .low{flex-direction:column;align-items:start;padding-bottom:92px;gap:12px}.word{padding-top:26px;font-size:24vw}dialog svg.bk{display:none}.gnd{transform:translateY(-290px)}#bk{transform:translate(720px,300px) scale(.5)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{animation:none}.card:nth-of-type(1){transform:translate(-130px,-190px) rotate(-12deg)}.card:nth-of-type(2){transform:translate(10px,-90px) rotate(5deg)}.card:nth-of-type(3){transform:translate(150px,-230px) rotate(12deg)}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="s1" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><path fill="#2f6b66" d="M0 0h160v90H0z"/><circle cx="118" cy="30" r="15" fill="#f2c35f"/><path fill="#1f4a47" d="M0 62q36-34 78-6t82-10v44H0z"/><path fill="#14302e" d="M0 78q50-22 98-4t62-6v22H0z"/></symbol>
+<symbol id="s2" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><path fill="#b5452b" d="M0 0h160v90H0z"/><path fill="#f7ead0" d="M22 16h84v50H22z"/><path d="M34 54l16-18 14 10 26-22" fill="none" stroke="#2b2118" stroke-width="4"/><circle cx="130" cy="42" r="12" fill="#5b2a1a"/><path fill="#2b2118" d="M108 90q0-32 22-32t22 32z"/></symbol>
+<symbol id="s3" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><path fill="#3a2a4d" d="M0 0h160v90H0z"/><path fill="#e08d3c" d="M58 20q44-10 50 28-6 26-42 24-34-4-30-30 4-18 22-22z"/><circle cx="66" cy="46" r="10" fill="#3a2a4d"/><path d="M98 34l46-22" stroke="#e8c77a" stroke-width="7"/><path d="M60 46l76-34" stroke="#f7ead0" stroke-width="1.5"/></symbol>
+<symbol id="s4" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><path fill="#d9a441" d="M0 0h160v90H0z"/><path fill="#7a4a1c" d="M52 46h56l-7 34H59z"/><path fill="#3f6b35" d="M80 46q-34-8-30-32 28 2 30 32zM80 46q34-12 28-36-28 6-28 36z"/></symbol>
+<pattern id="weave" width="44" height="26" patternUnits="userSpaceOnUse"><path fill="#d79b3c" d="M0 0h44v26H0z"/><path fill="#c1832c" d="M0 11h44v2H0zM0 24h44v2H0z"/><path fill="#e9ba63" d="M3 2h14v3H3zM25 15h14v3H25z"/><path fill="#aa6f22" d="M20 0h3v12h-3zM42 13h2v12h-2z"/></pattern>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c4532f"/><stop offset=".45" stop-color="#e89345"/><stop offset=".75" stop-color="#f7cf82"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a2a12"/><stop offset="1" stop-color="#ffcf73"/></linearGradient>
+<clipPath id="mouth"><path d="M-500-900H500V6C470 62-470 62-500 6z"/></clipPath>
+<clipPath id="body"><path d="M-300 10C-300 170-262 270-214 312C-170 352 170 352 214 312C262 270 300 170 300 10Q0 92-300 10z"/></clipPath>
+</defs></svg>
+
+<header class="hero" id="top"><div class="frame">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Videwo zigwa mu gatebo kanini, ku musozi izuba rirenga">
+<path fill="url(#sky)" d="M0 0h1440v900H0z"/><circle cx="720" cy="470" r="215" fill="#fbe3a6"/>
+<path fill="#d98a52" d="M0 560q150-120 320-50t330-40 350 30 440-50v450H0z"/>
+<path fill="#a9603d" d="M0 640q190-130 400-40t420-30 330 20 290-60v370H0z"/>
+<path fill="#75402c" d="M0 720q230-110 470-30t480-20 490-50v280H0z"/>
+<g fill="#4a2a1e"><path d="M168 690q-6-62 2-120l8 0q-4 60 2 120z"/><path d="M174 574q-52-26-78 14 44-14 78-6-44 10-46 44 26-26 50-36 6 28 40 36-2-34-32-44 34-8 72 10-22-44-76-22-2-26-22-34 4 24 14 38z"/><path d="M1262 700q4-52-2-96h8q4 50 4 96z"/><path d="M1264 606q-40-22-62 10 34-10 60-4-34 8-36 34 20-20 38-28 6 22 32 28-2-26-26-34 28-6 58 8-18-34-60-18-2-20-18-26 4 18 14 30z"/></g>
+<path class="gnd" fill="#3a2219" d="M0 800q330-90 720-66t720-14v500H0z"/>
+<g id="bk" transform="translate(720 478)">
+<ellipse cx="60" cy="336" rx="330" ry="34" fill="#1f120c" opacity=".6"/>
+<ellipse cy="8" rx="300" ry="58" fill="url(#in)"/>
+<g clip-path="url(#mouth)">
+<g class="card"><g transform="translate(-206 -70)"><rect width="190" height="118" rx="16" fill="#f7ead0"/><svg x="9" y="9" width="172" height="100"><use href="#s1"/></svg><circle cx="95" cy="59" r="22" fill="#f7ead0"/><path d="M89 48l17 11-17 11z" fill="#2b2118"/></g></g>
+<g class="card"><g transform="translate(-60 -60)"><rect width="190" height="118" rx="16" fill="#f7ead0"/><svg x="9" y="9" width="172" height="100"><use href="#s2"/></svg><circle cx="95" cy="59" r="22" fill="#f7ead0"/><path d="M89 48l17 11-17 11z" fill="#2b2118"/></g></g>
+<g class="card"><g transform="translate(40 -76)"><rect width="190" height="118" rx="16" fill="#f7ead0"/><svg x="9" y="9" width="172" height="100"><use href="#s3"/></svg><circle cx="95" cy="59" r="22" fill="#f7ead0"/><path d="M89 48l17 11-17 11z" fill="#2b2118"/></g></g>
+</g>
+<g clip-path="url(#body)"><path fill="url(#weave)" d="M-310 0h620v370h-620z"/>
+<path fill="none" stroke="#3a2219" stroke-width="20" d="M-320 170l53 62 53-54 54 66 53-58 54 64 53-62 54 60 53-66 54 58 53-66 54 56 53-62"/>
+<path fill="none" stroke="#b5452b" stroke-width="11" d="M-320 206l53 62 53-54 54 66 53-58 54 64 53-62 54 60 53-66 54 58 53-66 54 56 53-62"/>
+<path fill="#3a1d0c" opacity=".38" d="M90 0q60 190-20 370h260V0z"/><path fill="#ffe2a0" opacity=".28" d="M-300 0h70q-6 190 70 340h-90z"/></g>
+<path fill="none" stroke="#8d5a1e" stroke-width="28" stroke-linecap="round" d="M-300 8Q0 98 300 8"/><path fill="none" stroke="#edc069" stroke-width="18" stroke-linecap="round" stroke-dasharray="20 7" d="M-300 4Q0 94 300 4"/>
+</g>
+<path class="gnd" fill="#241510" d="M0 850q300-40 620-14t820-20v400H0z"/>
+</svg>
+<h1 class="word">Agatebo</h1>
+<div class="low"><p>Bika ubu.<br>Urebe nyuma.</p><div><p>Ufite interineti uyu munsi, ejo ntayo? Bika videwo zawe muri telefoni no muri mudasobwa.</p><a class="pill" href="#get">Fata Agatebo <i><svg><use href="#down"/></svg></i></a></div></div>
+</div></header>
+
+<button class="pill menu" id="open">Ibirimo <i><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></i></button>
+<dialog id="menu" aria-label="Ibirimo"><nav><a href="#top">Ikaze</a><a href="#phone">Kuri telefoni</a><a href="#laptop">Kuri mudasobwa</a><a href="#near">Inshuti ku yindi</a><a href="#why">Kuki Agatebo</a><a href="#get">Fata Agatebo</a></nav><div class="langs"><a lang="rw" href="./" aria-current="page">Ikinyarwanda</a><a lang="en" href=".././">English</a><a lang="fr" href="../fr/">Français</a></div><svg class="bk" viewBox="-350 -330 700 720" aria-hidden="true"><use href="#bk" x="-720" y="-478"/></svg><form method="dialog"><button class="pill">Funga <i><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i></button></form></dialog>
+
+<section class="say side"><p id="say">Agatebo kawe kuzuzemo amasomo, umuziki n’inkuru igihe ufite interineti. Ugafungure uri mu rugo, muri bisi cyangwa ku musozi, aho itari.</p></section>
+
+<div class="pile">
+<section id="phone"><div class="a"><div class="txt"><h2>Mu mufuka wawe</h2><p>Sangiza videwo kuri Agatebo, uhitemo ubwiza bw’amashusho. Ubona bundle bitwara mbere yo gutangira.</p></div><div class="pic"><div class="phone"><div class="scr"><h3>Isomero</h3><div class="row"><div class="th"><svg><use href="#s1"/></svg></div><div>Imigezi n’imisozi<small>480p · 43 MB</small></div></div><div class="row"><div class="th"><svg><use href="#s2"/></svg></div><div>Ibishushanyo, isomo 4<small>720p · 96 MB</small></div></div><div class="row"><div class="th"><svg><use href="#s3"/></svg></div><div>Gitari ku batangizi<small>MP3 · 5 MB</small></div></div><div class="row"><div class="th"><svg><use href="#s4"/></svg></div><div>Guhinga inyanya<small>480p · 38 MB</small></div></div><div class="row"><div class="th"><svg><use href="#s1"/></svg></div><div>Amakarita n’igipimo<small>360p · 21 MB</small></div></div><div class="tabs"><span>Ahabanza</span><b>Isomero</b><span>Sangiza</span></div></div></div></div></div></section>
+<section id="laptop"><div class="b"><div class="txt"><h2>Kuri ecran nini</h2><p>Shakisha kandi ubike mu idirishya rimwe kuri Windows. Playlist yose iguma ku murongo, kugeza ku bwiza bwo hejuru videwo ifite.</p></div><div class="pic"><div class="lap"><div class="lid"><div><aside><span>Ahabanza</span><b>Isomero</b><span>Gukuramo</span><span>Sangiza</span></aside><main><div><div class="th"><svg><use href="#s2"/></svg></div>Ibishushanyo, isomo 1</div><div><div class="th"><svg><use href="#s1"/></svg></div>Imigezi n’imisozi</div><div><div class="th"><svg><use href="#s4"/></svg></div>Guhinga inyanya</div><div><div class="th"><svg><use href="#s3"/></svg></div>Gitari ku batangizi</div><div><div class="th"><svg><use href="#s2"/></svg></div>Ibishushanyo, isomo 2</div><div><div class="th"><svg><use href="#s1"/></svg></div>Amakarita n’igipimo</div></main></div></div><div class="base"></div></div></div></div></section>
+<section id="near"><div class="c"><div class="txt"><h2>Inshuti ku yindi</h2><p>Umwe arakuramo, bose bakareba. Agatebo ikoporora videwo hagati ya telefoni na mudasobwa ziri hafi, nta interineti kandi nta bundle. Ndetse na yo ubwayo irisangiza.</p></div><div class="pic"><svg class="near" viewBox="0 0 700 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Videwo iva kuri telefoni imwe ijya ku yindi">
+<g fill="none" stroke="#f7ead0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 17"><path d="M190 300Q350 90 510 300"/></g>
+<g transform="rotate(-9 170 470)"><rect x="70" y="270" width="210" height="420" rx="34" fill="#2b130b"/><rect x="81" y="281" width="188" height="398" rx="25" fill="#f7ead0"/><svg x="97" y="312" width="156" height="88"><use href="#s2"/></svg><svg x="97" y="416" width="156" height="88"><use href="#s1"/></svg><svg x="97" y="520" width="156" height="88"><use href="#s4"/></svg></g>
+<g transform="rotate(9 530 470)"><rect x="420" y="270" width="210" height="420" rx="34" fill="#2b130b"/><rect x="431" y="281" width="188" height="398" rx="25" fill="#f7ead0"/><svg x="447" y="312" width="156" height="88"><use href="#s2"/></svg><rect x="447" y="416" width="156" height="88" rx="8" fill="#e6d2ab"/><rect x="447" y="520" width="156" height="88" rx="8" fill="#e6d2ab"/></g>
+<g transform="translate(350 178) rotate(-4)"><rect x="-104" y="-66" width="208" height="132" rx="18" fill="#f7ead0"/><svg x="-93" y="-55" width="186" height="110"><use href="#s1"/></svg><circle r="24" fill="#f7ead0"/><path d="M-7-12L12 0-7 12z" fill="#2b2118"/></g></svg></div></div></section>
+</div>
+
+<section class="why side" id="why"><h2>Yakorewe abatira interineti</h2><dl>
+<div><dt>Bundle yawe irabarwa</dt><dd>Vuga ingano ufite. Agatebo ihagarara mbere y’uko ishira, ku buryo nta videwo icikamo kabiri.</dd></div>
+<div><dt>Irikomereza ubwayo</dt><dd>Iyo interineti icitse, gukuramo birategereza. Nyuma bikomereza aho byari bigeze.</dd></div>
+<div><dt>Amajwi gusa, niba ubishaka</dt><dd>Bika ikiganiro cyangwa indirimbo nka MP3, uyumve ecran izimye.</dd></div>
+<div><dt>Ivuga ururimi rwawe</dt><dd>Ikinyarwanda, Icyongereza n’Igifaransa, mu rumuri cyangwa mu mwijima.</dd></div>
+<div><dt>Nta kwishyura, nta kwiyandikisha</dt><dd>Nta matangazo yamamaza, nta konti ya Agatebo. Videwo zawe ziguma mu bikoresho byawe.</dd></div>
+</dl></section>
+
+<section class="get" id="get"><div><h2>Tahana agatebo</h2>
+<div class="two"><article><h3>Android</h3><p><b>21 MB</b>, version 0.9. Kuri telefoni za Android 10 n’izayikurikiye.<br><a href="https://github.com/Agatebo/android/releases/download/v0.9/Agatebo-0.9-small-phones.apk">Yanze kwinjiramo? Koresha iyi dosiye ya telefoni za kera (20 MB)</a></p><a class="pill" id="android" href="https://github.com/Agatebo/android/releases/download/v0.9/Agatebo-0.9.apk">Kuramo iya Android <i><svg><use href="#down"/></svg></i></a></article>
+<article><h3>Windows</h3><p><b>155 MB</b>, version 2.8.2. Kuri mudasobwa za Windows 10 na 11.</p><a class="pill" id="windows" href="https://github.com/Agatebo/android/releases/download/v0.9/Agatebo-Setup-2.8.2.exe">Kuramo iya Windows <i><svg><use href="#down"/></svg></i></a></article></div>
+<ol><li><b>Fungura dosiye</b>Kanda ku byo wakuyemo muri burawuza cyangwa muri Files.</li><li><b>Emera rimwe</b>Android ibaza niba burawuza yemerewe gushyiramo porogaramu. Emera, hanyuma usubire inyuma.</li><li><b>Kanda Install</b>Agatebo ifunguka mu rurimi rwa telefoni yawe.</li></ol>
+<p>Hari uwaguhaye dosiye? Agatebo nyayo ya Android isinywe n’iyi ntoki:<br><code>CD:77:97:C4:BC:EE:EB:D7:84:30:24:56:4D:28:71:CC:65:CC:9A:22:40:BF:77:91:F0:0C:8C:53:A3:83:34:73</code></p></div></section>
+
+<footer><div class="side"><p>Bika gusa ibyo wemerewe,<br>kandi bibe ibyawe gusa.</p><p>Agatebo yakorewe mu Rwanda kandi nta sano ifitanye n’imbuga ifungura.</p><div class="langs"><a lang="rw" href="./" aria-current="page">Ikinyarwanda</a><a lang="en" href=".././">English</a><a lang="fr" href="../fr/">Français</a></div></div><div class="end" aria-hidden="true"><b>Agatebo</b></div></footer>
+<script>{
+const $=i=>document.getElementById(i),m=$('menu');$('open').onclick=()=>m.showModal();
+m.querySelector('nav').onclick=e=>{if(e.target.closest('a'))m.close()};
+for(const a of document.querySelectorAll('.langs a'))a.onclick=()=>{try{localStorage.lang=a.lang}catch{}};
+new IntersectionObserver(e=>$('open').classList.toggle('away',e[0].isIntersecting)).observe(document.querySelector('.two'));
+$('say').innerHTML=$('say').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+}</script>
+</body>
+</html>
