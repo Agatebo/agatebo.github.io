@@ -1,16 +1,16 @@
 {
- "code": 12,
- "name": "1.0.1",
+ "code": 13,
+ "name": "1.1.0",
  "files": {
   "arm64-v8a": {
-   "url": "https://github.com/Agatebo/agatebo.github.io/releases/download/v2.8.3/Agatebo-1.0.1.apk",
-   "size": 19674275,
-   "sha256": "1064fb69646e8d65d9082fe6eba6dd38a215748e2733db1177b91a6ea628e7f9"
+   "url": "https://github.com/Agatebo/agatebo.github.io/releases/download/v2.8.3/Agatebo-1.1.0.apk",
+   "size": 19940907,
+   "sha256": "d11e5e530612b3f3950281b7733bed1e6fb4be10e134f117145ec91190376e63"
   },
   "armeabi-v7a": {
-   "url": "https://github.com/Agatebo/agatebo.github.io/releases/download/v2.8.3/Agatebo-1.0.1-small-phones.apk",
-   "size": 18261165,
-   "sha256": "82ddfb519f19b8b05209c096ba99d37c2aa444cf4275baf3e575c24b1dc686b1"
+   "url": "https://github.com/Agatebo/agatebo.github.io/releases/download/v2.8.3/Agatebo-1.1.0-small-phones.apk",
+   "size": 18527797,
+   "sha256": "de395e205867f64afcf990364f86c133ff1a52dcbf4757cc4d340315a5614c2c"
   }
  }
 }
